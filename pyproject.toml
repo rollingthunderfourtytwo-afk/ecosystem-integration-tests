@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ecosystem-integration-tests"
+version = "1.0.0"
+description = "Cross-repo contract tests for the FCC-L2 constellation (CTO, AOME, CONSTEL, Sky Parlour, Research Center, PAOM)."
+requires-python = ">=3.10"
+authors = [{name = "FCC-L2 Federation Working Group"}]
+license = {text = "MIT"}
+readme = "README.md"
+dependencies = [
+  "pytest>=8.0",
+  "pyyaml>=6.0",
+  "httpx>=0.27",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest-cov>=5.0",
+  "mypy>=1.10",
+]
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+testpaths = ["tests"]
+addopts = "-ra --strict-markers -m 'not requires_paom_live and not requires_fcc_installed'"
+markers = [
+  "cross_repo: verifies a contract that spans two or more partner repositories",
+  "requires_paom_live: needs a running PAOM stack (ports 9010-9013)",
+  "requires_fcc_installed: needs FCC v1.3.3 src on sys.path (FCC_ROOT env var)",
+]
+
+[tool.setuptools]
+packages = []
