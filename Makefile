@@ -31,6 +31,11 @@ test-all: ## Run every test, offline + live
 .PHONY: check
 check: test-offline ## Quick quality gate (offline suite only)
 
+.PHONY: check-event-boundary
+check-event-boundary: ## RT-15 S7 — run AOME's event-boundary gate + the uxlane contract tests
+	cd ../aome_ext && $(MAKE) check-event-boundary
+	$(PYTEST) tests/contracts/test_otel_event_boundary.py -v
+
 .PHONY: clean
 clean: ## Remove caches
 	rm -rf .pytest_cache __pycache__
