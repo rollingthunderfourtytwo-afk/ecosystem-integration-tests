@@ -25,11 +25,13 @@ dev = [
 [tool.pytest.ini_options]
 minversion = "8.0"
 testpaths = ["tests"]
-addopts = "-ra --strict-markers -m 'not requires_paom_live and not requires_fcc_installed'"
+addopts = "-ra --strict-markers -m 'not requires_paom_live and not requires_fcc_installed and not requires_aome_live and not requires_distiller_live'"
 markers = [
   "cross_repo: verifies a contract that spans two or more partner repositories",
   "requires_paom_live: needs a running PAOM stack (ports 9010-9013)",
   "requires_fcc_installed: needs FCC v1.3.3 src on sys.path (FCC_ROOT env var)",
+  "requires_aome_live: needs a running AOME stack on :3100 (AOME_LIVE=1)",
+  "requires_distiller_live: needs a running Distiller stack on :8002 (DISTILLER_LIVE=1)",
 ]
 
 [tool.setuptools]

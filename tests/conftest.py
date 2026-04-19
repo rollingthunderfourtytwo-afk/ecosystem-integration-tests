@@ -138,13 +138,23 @@ def partner_src_path(monkeypatch: pytest.MonkeyPatch) -> Iterator[callable]:
 
 
 def pytest_collection_modifyitems(config: pytest.Config, items: list[pytest.Item]) -> None:
-    """Auto-skip live-PAOM tests unless PAOM_LIVE=1."""
+    """Auto-skip live-service tests unless the matching env var is set."""
     live_paom = os.environ.get("PAOM_LIVE") == "1"
     fcc_installed = bool(os.environ.get("FCC_ROOT"))
+    live_aome = os.environ.get("AOME_LIVE") == "1"
+    live_distiller = os.environ.get("DISTILLER_LIVE") == "1"
     skip_paom = pytest.mark.skip(reason="PAOM not live (set PAOM_LIVE=1 to enable)")
     skip_fcc = pytest.mark.skip(reason="FCC not installed (set FCC_ROOT to enable)")
+    skip_aome = pytest.mark.skip(reason="AOME not live (set AOME_LIVE=1 to enable)")
+    skip_distiller = pytest.mark.skip(
+        reason="Distiller not live (set DISTILLER_LIVE=1 to enable)"
+    )
     for item in items:
         if "requires_paom_live" in item.keywords and not live_paom:
             item.add_marker(skip_paom)
         if "requires_fcc_installed" in item.keywords and not fcc_installed:
             item.add_marker(skip_fcc)
+        if "requires_aome_live" in item.keywords and not live_aome:
+            item.add_marker(skip_aome)
+        if "requires_distiller_live" in item.keywords and not live_distiller:
+            item.add_marker(skip_distiller)

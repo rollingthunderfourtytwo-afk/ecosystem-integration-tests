@@ -1,0 +1,12 @@
+[
+  {"id": 1, "name": "ssn", "primary_category_id": 1, "classification_depth": 3, "vocabulary_root_id": 1, "risk_level": 3, "is_cdss": false, "is_cpni": false, "is_pci": false},
+  {"id": 2, "name": "drivers_license", "primary_category_id": 1, "classification_depth": 3, "vocabulary_root_id": 1, "risk_level": 3, "is_cdss": false, "is_cpni": false, "is_pci": false},
+  {"id": 3, "name": "email_address", "primary_category_id": 2, "classification_depth": 2, "vocabulary_root_id": 1, "risk_level": 2, "is_cdss": false, "is_cpni": false, "is_pci": false},
+  {"id": 4, "name": "phone_number", "primary_category_id": 2, "classification_depth": 2, "vocabulary_root_id": 1, "risk_level": 2, "is_cdss": false, "is_cpni": true, "is_pci": false},
+  {"id": 5, "name": "credit_card_number", "primary_category_id": 3, "classification_depth": 3, "vocabulary_root_id": 1, "risk_level": 3, "is_cdss": false, "is_cpni": false, "is_pci": true},
+  {"id": 6, "name": "cvv", "primary_category_id": 3, "classification_depth": 3, "vocabulary_root_id": 1, "risk_level": 3, "is_cdss": false, "is_cpni": false, "is_pci": true},
+  {"id": 7, "name": "diagnosis_code", "primary_category_id": 4, "classification_depth": 3, "vocabulary_root_id": 1, "risk_level": 3, "is_cdss": true, "is_cpni": false, "is_pci": false},
+  {"id": 8, "name": "lab_result", "primary_category_id": 4, "classification_depth": 3, "vocabulary_root_id": 1, "risk_level": 3, "is_cdss": true, "is_cpni": false, "is_pci": false},
+  {"id": 9, "name": "call_detail_record", "primary_category_id": 5, "classification_depth": 2, "vocabulary_root_id": 1, "risk_level": 2, "is_cdss": false, "is_cpni": true, "is_pci": false},
+  {"id": 10, "name": "public_ip_address", "primary_category_id": 6, "classification_depth": 2, "vocabulary_root_id": 1, "risk_level": 1, "is_cdss": false, "is_cpni": false, "is_pci": false}
+]

@@ -48,6 +48,29 @@ pytest -m requires_paom_live
 - `cross_repo` — default, fast, offline
 - `requires_fcc_installed` — skipped unless `FCC_ROOT` env set
 - `requires_paom_live` — skipped unless `PAOM_LIVE=1`
+- `requires_aome_live` — skipped unless `AOME_LIVE=1` (needs AOME on :3100)
+- `requires_distiller_live` — skipped unless `DISTILLER_LIVE=1` (needs Distiller on :8002)
+
+## RT-14 contract additions
+
+RT-14 Sprint 1 added six offline contract modules under
+`tests/contracts/` that validate AOME v2.5.0's externally-visible
+surfaces from the ecosystem POV:
+
+| Module | Validates |
+|--------|-----------|
+| `test_aome_sid_contract.py` | RT-13 SID three-layer models + domains + URI prefixes + bus + `/api/v1/sid/*` routes |
+| `test_aome_qa_contract.py` | RT-12 Q&A models + `LLMAdapter` Protocol + `/api/v1/qa/*` routes + ideation bundle shape |
+| `test_aome_distiller_bidirectional.py` | AOME bridge / handlers / clients + Distiller `/api/v1/aome/*` routes + bus subjects |
+| `test_paom_fcc_plugins_aome_consumes.py` | PAOM 8 FCC entry-point groups + AOME PAOM proxy modules |
+| `test_otel_event_boundary.py` | Back-office `BUS_*` constants stay out of `aurora.`/`skyparlour.`/`fornax:` UX-lane prefixes |
+| `test_a2a_skill_card_complete.py` | JV agent-card parity with `SkillRegistrar` — 10 required skill_ids |
+
+All tests use AST walking + grep-style substring checks against the
+partner source trees — no HTTP, no subprocess, no DB. Tests that need
+partner repos skip cleanly when those repos are missing. Fixtures for
+future AOME-shape offline checks live in
+`tests/contracts/fixtures/aome/`.
 
 ## Why standalone (not inside any partner)
 
