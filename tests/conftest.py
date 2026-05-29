@@ -95,6 +95,16 @@ PARTNERS: tuple[PartnerSpec, ...] = (
         federation_module="research_center.federation.events",
         expected_subject="nexus.federation.v1.registered",
     ),
+    PartnerSpec(
+        codename="SCUTUM",
+        namespace="scutum",
+        repo_dir=IDEATE_ROOT / "scutum_ext",
+        src_dir=IDEATE_ROOT / "scutum_ext" / "src",
+        package="scutum",
+        namespaces_yaml=IDEATE_ROOT / "scutum_ext" / "configs" / "federation" / "namespaces.yaml",
+        federation_module="scutum.federation.events",
+        expected_subject="scutum.federation.v1.registered",
+    ),
 )
 
 # Active partners = those whose repo + namespaces.yaml are present on disk.

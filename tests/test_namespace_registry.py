@@ -117,9 +117,16 @@ def test_cross_partner_references_do_not_contradict_authoritative_uris(
 def test_constellation_stubs_are_awareness_only(
     partner_namespaces: dict[str, list[dict]],
 ) -> None:
-    """Constellation verticals are awareness-only until FCC v1.4 (per spec)."""
+    """Constellation verticals are awareness-only until each graduates.
+
+    SCUTUM graduated at v1.0.0 (FCC v1.8.2, full producer + consumer partner),
+    so it self-declares a concrete authoritative entry and is no longer in this
+    awareness-only set. Other partners may still carry an awareness *stub* that
+    references scutum — that is unaffected (this test only constrains entries
+    whose namespace is still in the set below).
+    """
     constellation = {
-        "ophiuchus", "serpens", "libra", "crater", "scutum",
+        "ophiuchus", "serpens", "libra", "crater",
         "norma", "pyxis", "vela", "columba", "caelum",
     }
     for codename, entries in partner_namespaces.items():
