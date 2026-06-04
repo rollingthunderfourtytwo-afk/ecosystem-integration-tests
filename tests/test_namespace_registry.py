@@ -117,15 +117,27 @@ def test_cross_partner_references_do_not_contradict_authoritative_uris(
 def test_constellation_stubs_are_awareness_only(
     partner_namespaces: dict[str, list[dict]],
 ) -> None:
-    """Constellation verticals are awareness-only until FCC v1.4 (per spec)."""
+    """Un-promoted constellation verticals are awareness-only.
+
+    Constellation stubs start as awareness-only ``observer`` entries. Once a
+    vertical's owner acks an owner-probe and ships a real release, RC promotes
+    it past ``observer`` (to ``producer`` / ``producer_candidate``) and it may
+    then carry a concrete owner version. Only entries that are *still* at
+    ``observer`` tier are held to the awareness-only rule.
+    """
     constellation = {
         "ophiuchus", "serpens", "libra", "crater", "scutum",
         "norma", "pyxis", "vela", "columba", "caelum",
     }
     for codename, entries in partner_namespaces.items():
         for entry in entries:
-            if entry["namespace"] in constellation:
-                assert entry["version"] == "awareness", (
-                    f"{codename}: constellation namespace {entry['namespace']!r} must have "
-                    f"version='awareness' until FCC v1.4; got {entry['version']!r}"
-                )
+            if entry["namespace"] not in constellation:
+                continue
+            if entry.get("fcc_adoption_tier", "observer") != "observer":
+                # Promoted vertical — owner may publish a concrete version.
+                continue
+            assert entry["version"] == "awareness", (
+                f"{codename}: un-promoted constellation namespace "
+                f"{entry['namespace']!r} (observer tier) must have "
+                f"version='awareness'; got {entry['version']!r}"
+            )
